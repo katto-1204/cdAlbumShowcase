@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.svg" width="100%" alt="Album Showcase — A collection in glass" />
+<img src="docs/hero.gif" width="100%" alt="Album Showcase — A collection in glass" />
 
 <br />
 
@@ -192,7 +192,7 @@ flowchart LR
 
 ```text
 ├── docs/
-│   └── hero.svg                 # Animated Brier Sans intro banner
+│   └── hero.gif                 # Animated 3D intro banner
 ├── public/
 │   ├── covers/                  # 10 default album cover JPEGs
 │   └── fonts/                   # BrierSans.otf display typeface
