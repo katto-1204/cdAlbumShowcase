@@ -1,0 +1,164 @@
+#modal,
+#smodal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+#modal[hidden],
+#smodal[hidden] {
+  display: none;
+}
+
+.card {
+  width: min(720px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #14141a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.mh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mh span {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--dim);
+}
+
+.mh button {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#slots {
+  overflow: auto;
+  padding: 8px 20px;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.slot canvas {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: #000;
+  flex: none;
+}
+
+.slot span {
+  width: 22px;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dim);
+}
+
+.slot input.ti,
+.slot input.ar {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.mf {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mf-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#sbody {
+  overflow: auto;
+  padding: 16px 20px 20px;
+  display: grid;
+  gap: 16px;
+}
+
+#sbody .f {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-family: var(--serif);
+}
+
+#sbody input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: var(--brier);
+  letter-spacing: 0.1em;
+}
+
+#sbody h3 {
+  margin: 6px 0 0;
+  font: 700 12px var(--brier);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  font-family: var(--serif);
+  font-size: 16px;
+  align-items: center;
+}
+
+kbd {
+  justify-self: start;
+  min-width: 26px;
+  text-align: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  font: 700 12px var(--brier);
+  letter-spacing: 0.08em;
+}

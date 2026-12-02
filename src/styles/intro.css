@@ -1,0 +1,164 @@
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  background: radial-gradient(
+    60% 60% at 50% 50%,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.55) 70%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  transition: opacity 1.2s;
+}
+
+#intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  animation: unblack 2.4s 0.2s ease forwards;
+}
+
+#intro .stage {
+  position: relative;
+  z-index: 1;
+  padding: 0 5vw;
+  animation: introout 1.1s 6.8s ease forwards;
+}
+
+#intro.out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes unblack {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes introout {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(8px);
+  }
+}
+
+.in-k {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  opacity: 0;
+  animation: fadeup 1.6s 0.9s ease forwards;
+}
+
+.in-k span {
+  margin-right: -0.4em;
+}
+
+.in-k i {
+  display: block;
+  width: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  animation: ln 1.4s 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes ln {
+  to {
+    width: clamp(24px, 6vw, 72px);
+  }
+}
+
+#in-t {
+  margin: 22px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.3em;
+  font-size: clamp(44px, 11vw, 150px);
+  line-height: 1;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 80px rgba(160, 190, 255, 0.28);
+}
+
+#in-t .w {
+  display: inline-flex;
+}
+
+#in-t .w span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em) scale(1.08);
+  filter: blur(16px);
+  animation: letterin 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes letterin {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+#in-rule {
+  width: 0;
+  height: 1px;
+  margin: 30px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: rule 1.6s 3.2s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes rule {
+  to {
+    width: min(420px, 60vw);
+  }
+}
+
+#in-s {
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+  opacity: 0;
+  animation: fadeup 1.6s 3.6s ease forwards;
+}
+
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#skip {
+  z-index: 2;
+  position: absolute;
+  right: clamp(20px, 4vw, 56px);
+  bottom: calc(12vh + 20px);
+  opacity: 0;
+  animation: fadeup 1s 2s ease forwards, introout 1s 6.8s ease forwards;
+}

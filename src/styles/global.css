@@ -1,0 +1,131 @@
+@font-face {
+  font-family: "Brier Sans";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/BrierSans.otf") format("opentype");
+}
+
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --dim: rgba(255, 255, 255, 0.62);
+  --font: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brier: "Brier Sans", "Satoshi", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+  font-family: var(--font);
+}
+
+.viewport-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.viewport-canvas canvas {
+  display: block;
+}
+
+h1,
+#in-t,
+#title,
+#bname {
+  font-family: var(--brier);
+}
+
+h2,
+p {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.pill {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 21px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: 700 12px var(--brier);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#fx {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: #000;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.lb {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: #000;
+  height: 12vh;
+  transition: height 1.8s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+
+.lb.top {
+  top: 0;
+}
+
+.lb.bot {
+  bottom: 0;
+}
+
+body:not(.intro) .lb {
+  height: 5.5vh;
+}
+
+body.nolb .lb {
+  height: 0;
+}

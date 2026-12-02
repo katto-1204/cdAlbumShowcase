@@ -1,0 +1,227 @@
+#ui {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+  transition: opacity 0.8s;
+}
+
+body.intro #ui {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body:not(.nolb) #ui {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5vh);
+}
+
+#info,
+#bars,
+#ctrl,
+#albums,
+#browseBtn,
+#restart,
+#tools {
+  transition: opacity 0.5s;
+}
+
+#info {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  bottom: 84px;
+  max-width: 70vw;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+#info.out {
+  opacity: 0;
+}
+
+#num {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--dim);
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+#title {
+  margin: 0;
+  font-size: clamp(30px, 6vw, 72px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+#artist {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.4vw, 28px);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.anim #num,
+.anim #title,
+.anim #artist {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.anim #title {
+  animation-delay: 0.08s;
+}
+
+.anim #artist {
+  animation-delay: 0.16s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#top {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 5.5vh + 14px);
+  right: clamp(20px, 4vw, 56px);
+  display: flex;
+  gap: 8px;
+}
+
+#tools {
+  display: flex;
+  gap: 8px;
+}
+
+#tools .pill {
+  padding: 0 14px;
+}
+
+#hide {
+  width: 42px;
+  padding: 0;
+  font-size: 16px;
+  transition: opacity 0.5s;
+}
+
+#ctrl {
+  position: absolute;
+  right: clamp(20px, 4vw, 56px);
+  bottom: 84px;
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+#ctrl button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+#ctrl button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#bars {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  right: clamp(20px, 4vw, 56px);
+  bottom: 36px;
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.bar {
+  flex: 1;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.bar.sep {
+  margin-left: 12px;
+}
+
+.bar i {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #fff;
+}
+
+#ui.off #info,
+#ui.off #bars,
+#ui.off #ctrl,
+#ui.off #albums,
+#ui.off #browseBtn,
+#ui.off #restart,
+#ui.off #tools,
+#ui.off #setb {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#ui.off #hide {
+  opacity: 0.28;
+}
+
+#ui.idle #info,
+#ui.idle #bars,
+#ui.idle #ctrl,
+#ui.idle #albums,
+#ui.idle #browseBtn,
+#ui.idle #restart,
+#ui.idle #tools,
+#ui.idle #setb,
+#ui.idle #hide {
+  opacity: 0;
+  transition-duration: 0.9s;
+}
+
+#ui.idle #bars,
+#ui.idle #ctrl,
+#ui.idle #albums,
+#ui.idle #browseBtn,
+#ui.idle #restart,
+#ui.idle #tools,
+#ui.idle #setb,
+#ui.idle #hide {
+  pointer-events: none;
+}
+
+body.browsing #info,
+body.browsing #bars,
+body.browsing #ctrl {
+  display: none;
+}
