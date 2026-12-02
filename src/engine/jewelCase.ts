@@ -134,22 +134,51 @@ const backCanvas = (img: ImageSource, title: string, artist: string): HTMLCanvas
   return c;
 };
 
-const spineCanvas = (title: string, artist: string): HTMLCanvasElement => {
-  const c = createCanvas(1024, 72);
+const spineCanvas = (
+  img: ImageSource,
+  title: string,
+  artist: string,
+): HTMLCanvasElement => {
+  const c = createCanvas(1024, 96);
   const x = c.getContext('2d')!;
-  x.fillStyle = '#111';
-  x.fillRect(0, 0, 1024, 72);
+  const [r, g, b] = avgColor(img);
+
+  // Rich album-tinted spine backdrop with subtle vertical sheen
+  const bg = x.createLinearGradient(0, 0, 1024, 0);
+  bg.addColorStop(0, `rgb(${Math.round(r * 0.42)},${Math.round(g * 0.42)},${Math.round(b * 0.42)})`);
+  bg.addColorStop(0.5, `rgb(${Math.round(r * 0.28)},${Math.round(g * 0.28)},${Math.round(b * 0.28)})`);
+  bg.addColorStop(1, `rgb(${Math.round(r * 0.18)},${Math.round(g * 0.18)},${Math.round(b * 0.18)})`);
+  x.fillStyle = bg;
+  x.fillRect(0, 0, 1024, 96);
+
+  // Mini cover art strip at the top of the spine (left in horizontal canvas)
+  x.drawImage(img, 0, 0, img.width || 512, img.height || 512, 14, 10, 116, 76);
+  x.strokeStyle = 'rgba(255,255,255,0.35)';
+  x.lineWidth = 2;
+  x.strokeRect(14, 10, 116, 76);
+
+  // Accent divider bar
+  x.fillStyle = 'rgba(255,255,255,0.78)';
+  x.fillRect(148, 14, 6, 68);
+
+  // Bold title + artist along the spine
   x.fillStyle = '#fff';
-  x.font = '700 40px Satoshi, sans-serif';
+  x.font = '800 38px Satoshi, sans-serif';
   x.textBaseline = 'middle';
-  x.fillText(
-    [artist, title]
-      .filter(Boolean)
-      .map((s) => s.toUpperCase())
-      .join('  •  '),
-    24,
-    38,
-  );
+  const label = [title, artist]
+    .filter(Boolean)
+    .map((s) => s.toUpperCase())
+    .join('  ·  ');
+  x.fillText(label, 174, 50, 730);
+
+  // Archival catalog badge at the bottom of the spine
+  x.fillStyle = 'rgba(255,255,255,0.88)';
+  x.fillRect(928, 16, 76, 64);
+  x.fillStyle = '#111';
+  x.font = '900 24px Satoshi, sans-serif';
+  x.textAlign = 'center';
+  x.fillText('CD', 966, 50);
+
   return c;
 };
 
@@ -352,7 +381,7 @@ export function createCaseMaterials(
     booklet: gloss(coverCanvas(img), 0.55, 0.25),
     discTop: gloss(discCanvas(img), 0.5, 0.12, 0.25),
     back: gloss(backCanvas(img, cover.title, cover.artist), 0.5, 0.25),
-    spine: gloss(spineCanvas(cover.title, cover.artist), 0.9, 0.2),
+    spine: gloss(spineCanvas(img, cover.title, cover.artist), 0.9, 0.2),
   };
 }
 

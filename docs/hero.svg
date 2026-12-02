@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="CD Album Showcase — A collection in glass">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#181c2b" />
+      <stop offset="55%" stop-color="#0b0c12" />
+      <stop offset="100%" stop-color="#050507" />
+    </radialGradient>
+    <linearGradient id="iridescent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff3aa8" stop-opacity="0" />
+      <stop offset="22%" stop-color="#ff3aa8" stop-opacity="0.7" />
+      <stop offset="45%" stop-color="#35d0ff" stop-opacity="0.85" />
+      <stop offset="68%" stop-color="#8a5bff" stop-opacity="0.8" />
+      <stop offset="85%" stop-color="#3dffb0" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#ffe14d" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="ruleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.02" />
+      <stop offset="100%" stop-color="#a8d4ff" stop-opacity="0.09" />
+    </linearGradient>
+    <linearGradient id="discGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff5cc8" stop-opacity="0.55" />
+      <stop offset="30%" stop-color="#58dcff" stop-opacity="0.55" />
+      <stop offset="60%" stop-color="#9e7bff" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#6cffcb" stop-opacity="0.45" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Studio background -->
+  <rect width="1200" height="420" rx="16" fill="url(#bgGlow)" />
+
+  <!-- Subtle iridescent studio light sweep -->
+  <ellipse cx="600" cy="210" rx="440" ry="120" fill="url(#iridescent)" opacity="0.14" filter="url(#softGlow)" />
+
+  <!-- Cinema letterbox bars -->
+  <rect x="0" y="0" width="1200" height="34" fill="#000000" opacity="0.92" />
+  <rect x="0" y="386" width="1200" height="34" fill="#000000" opacity="0.92" />
+
+  <!-- Left flanking jewel-case spines -->
+  <g opacity="0.55">
+    <rect x="78" y="88" width="22" height="244" rx="2" fill="#171923" stroke="#d8ecff" stroke-opacity="0.28" />
+    <rect x="82" y="96" width="14" height="26" fill="#ff3aa8" opacity="0.55" />
+    <rect x="118" y="88" width="22" height="244" rx="2" fill="#171923" stroke="#d8ecff" stroke-opacity="0.32" />
+    <rect x="122" y="96" width="14" height="26" fill="#35d0ff" opacity="0.55" />
+    <rect x="158" y="88" width="22" height="244" rx="2" fill="#171923" stroke="#d8ecff" stroke-opacity="0.36" />
+    <rect x="162" y="96" width="14" height="26" fill="#8a5bff" opacity="0.55" />
+    <rect x="198" y="88" width="22" height="244" rx="2" fill="#171923" stroke="#d8ecff" stroke-opacity="0.42" />
+    <rect x="202" y="96" width="14" height="26" fill="#ffe14d" opacity="0.55" />
+  </g>
+
+  <!-- Right flanking jewel-case spines -->
+  <g opacity="0.55">
+    <rect x="980" y="88" width="22" height="244" rx="2" fill="#171923" stroke="#d8ecff" stroke-opacity="0.42" />
+    <rect x="984" y="96" width="14" height="26" fill="#3dffb0" opacity="0.55" />
+    <rect x="1020" y="88" width="22" height="244" rx="2" fill="#171923" stroke="#d8ecff" stroke-opacity="0.36" />
+    <rect x="1024" y="96" width="14" height="26" fill="#ff3aa8" opacity="0.55" />
+    <rect x="1060" y="88" width="22" height="244" rx="2" fill="#171923" stroke="#d8ecff" stroke-opacity="0.32" />
+    <rect x="1064" y="96" width="14" height="26" fill="#35d0ff" opacity="0.55" />
+    <rect x="1100" y="88" width="22" height="244" rx="2" fill="#171923" stroke="#d8ecff" stroke-opacity="0.28" />
+    <rect x="1104" y="96" width="14" height="26" fill="#8a5bff" opacity="0.55" />
+  </g>
+
+  <!-- Center tilted glass case silhouette + peeking iridescent disc -->
+  <g opacity="0.42" transform="translate(600 210)">
+    <circle cx="96" cy="4" r="92" fill="url(#discGrad)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" />
+    <circle cx="96" cy="4" r="24" fill="#0b0c12" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" />
+    <g transform="rotate(-4.5)">
+      <rect x="-112" y="-102" width="224" height="204" rx="6" fill="url(#glassShine)" stroke="#d8ecff" stroke-opacity="0.5" stroke-width="1.2" />
+      <line x1="-96" y1="-102" x2="-96" y2="102" stroke="#d8ecff" stroke-opacity="0.32" stroke-width="1" />
+    </g>
+  </g>
+
+  <!-- Top kicker -->
+  <line x1="418" y1="126" x2="466" y2="126" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" />
+  <text x="600" y="130" text-anchor="middle" fill="#ffffff" fill-opacity="0.78"
+        font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="6">
+    A COLLECTION IN GLASS
+  </text>
+  <line x1="734" y1="126" x2="782" y2="126" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" />
+
+  <!-- Main display title -->
+  <text x="600" y="216" text-anchor="middle" fill="#ffffff"
+        font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="900" font-size="76" letter-spacing="6">
+    ALBUM SHOWCASE
+  </text>
+
+  <!-- Hairline divider -->
+  <rect x="390" y="246" width="420" height="1" fill="url(#ruleGrad)" />
+
+  <!-- Subtitle -->
+  <text x="600" y="282" text-anchor="middle" fill="#ffffff" fill-opacity="0.7"
+        font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="4.5">
+    10 ALBUMS  ·  24 SCENES  ·  60FPS WEBGL  ·  SYNTHESIZED AUDIO
+  </text>
+
+  <!-- Corner studio marks -->
+  <text x="28" y="22" fill="#ffffff" fill-opacity="0.42"
+        font-family="'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="10" letter-spacing="3.5">
+    KATTOJSX
+  </text>
+  <text x="1172" y="22" text-anchor="end" fill="#ffffff" fill-opacity="0.42"
+        font-family="'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="10" letter-spacing="2.5">
+    REACT · VITE · TYPESCRIPT · THREE.JS
+  </text>
+  <text x="600" y="408" text-anchor="middle" fill="#ffffff" fill-opacity="0.35"
+        font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="4">
+    DRAG TO ORBIT · CLICK TO OPEN · PRESS B TO BROWSE
+  </text>
+
+  <!-- Subtle outer glass border -->
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.12" />
+</svg>

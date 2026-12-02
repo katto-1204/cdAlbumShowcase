@@ -521,25 +521,62 @@ export function buildTimeline(albumCount: number): TimelineDefinition {
     'Take a bow',
   ];
 
+  // Archival spine-shelf intro (Kurosawa VHS-style): upright spines flanking a tilted featured hero case with peeking disc
+  const introHero = F;
+  const introShelfOrder = Array.from({ length: N }, (_, idx) => idx).filter(
+    (idx) => idx !== introHero,
+  );
+  const introLeftCount = Math.floor(introShelfOrder.length / 2); // 4 on left, 5 on right
+
   const introLayout: LayoutFn = (i, t) => {
-    const e = out3(cl((t - 0.4 - i * 0.14) / 2.2));
+    if (i === introHero) {
+      const enter = out3(cl((t - 0.15) / 1.5));
+      const pull = seg(t, 1.0, 2.5);
+      const discPeek = seg(t, 1.8, 3.2);
+      return makePose({
+        x: -0.18 * pull,
+        y: -2.2 * (1 - enter) + Math.sin(t * 0.75) * 0.05 * pull,
+        z: 0.2 + 2.35 * pull,
+        rx: 0.03 * Math.sin(t * 0.6) * pull,
+        ry: (PI / 2) * (1 - pull) - 0.06 * pull + Math.sin(t * 0.5) * 0.04 * pull,
+        rz: 0.085 * pull,
+        s: 1.12 + 0.14 * pull,
+        dx: 0.98 * discPeek,
+        dz: -0.04 * discPeek,
+        dsp: -2.4 * discPeek,
+      });
+    }
+
+    const pos = introShelfOrder.indexOf(i);
+    const isLeft = pos < introLeftCount;
+    const rankFromCenter = isLeft ? introLeftCount - 1 - pos : pos - introLeftCount;
+    const spread = seg(t, 0.9, 2.3);
+    const baseGap = isLeft ? 2.55 : 2.85; // extra breathing room on right for the peeking disc
+    const spacing = 0.88;
+    const xTarget = isLeft
+      ? -(baseGap + rankFromCenter * spacing)
+      : baseGap + rankFromCenter * spacing;
+    const xClosed = (pos - (introShelfOrder.length - 1) / 2) * 0.72;
+    const xPos = xClosed + (xTarget - xClosed) * spread;
+
+    const enter = out3(cl((t - 0.25 - rankFromCenter * 0.12) / 1.6));
     return makePose({
-      x: Math.sin(i * 0.9) * 0.35 + 14 * (1 - e),
-      y: (i - 4.5) * 0.12 + 1.5 * (1 - e),
-      z: -i * 1.7 + 5,
-      ry: -0.35 + 1.1 * (1 - e) + Math.sin(t * 0.5 + i) * 0.05,
-      lid: OPEN * 0.8 * wv(t, i, 3.2, 1.1, 0.22) * (1 - wv(t, i, 6, 0.9, 0.1)),
+      x: xPos + (isLeft ? -3.5 : 3.5) * (1 - enter),
+      y: -1.4 * (1 - enter) + Math.sin(t * 0.65 + i * 0.7) * 0.03 * enter,
+      z: -0.15 * rankFromCenter * 0.12,
+      ry: PI / 2,
+      s: 1.14,
     });
   };
 
   const introCam: CameraFn = (t) => [
-    -3 + 2.6 * seg(t, 0, 8),
-    1.5 - 1.1 * seg(t, 0, 8),
-    16 - 5 * seg(t, 0, 8),
+    0,
+    0.05,
+    11.6 - 1.1 * seg(t, 0, 8),
     0,
     0,
-    -4,
-    40,
+    0.8,
+    38,
   ];
 
   const individualLayouts: LayoutFn[] = INDIVIDUAL_STYLES.map((sty, f) => (i, t, prev) => {
