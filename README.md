@@ -5,24 +5,13 @@
 <br />
 
 <sub>
-  <b>REACT 19</b> &nbsp;·&nbsp; <b>TYPESCRIPT</b> &nbsp;·&nbsp; <b>VITE 6</b> &nbsp;·&nbsp; <b>THREE.JS</b> &nbsp;·&nbsp; <b>WEB AUDIO API</b>
+  Ten iridescent 3D CD jewel cases choreographed across 24 scenes — physically-based glass, procedural Web Audio, and interactive studio inspection.
 </sub>
 
-<p>
-  <sub>
-    An interactive 3D studio exhibition of ten CD jewel cases — physically-based acrylic, thin-film iridescence,<br />
-    24 choreographed camera scenes, procedural Web Audio SFX, and 60fps WebM recording.
-  </sub>
-</p>
+<br /><br />
 
 <sub>
-  <a href="#01--the-collection">Collection</a> &nbsp;/&nbsp;
-  <a href="#02--craft">Craft</a> &nbsp;/&nbsp;
-  <a href="#03--choreography">Choreography</a> &nbsp;/&nbsp;
-  <a href="#04--sound-design">Sound</a> &nbsp;/&nbsp;
-  <a href="#05--architecture">Architecture</a> &nbsp;/&nbsp;
-  <a href="#06--controls">Controls</a> &nbsp;/&nbsp;
-  <a href="#07--development">Development</a>
+  <b>REACT</b> &nbsp;·&nbsp; <b>TYPESCRIPT</b> &nbsp;·&nbsp; <b>VITE</b> &nbsp;·&nbsp; <b>THREE.JS</b> &nbsp;·&nbsp; <b>WEB AUDIO</b>
 </sub>
 
 </div>
@@ -104,133 +93,27 @@
 
 ---
 
-### `02` / CRAFT
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>ARCHIVAL SPINE-SHELF INTRO</h4>
-      Opens on a symmetrical horizontal shelf of upright album spines framing a tilted centerpiece case with its iridescent disc sliding out — paired with <i>Brier Sans</i> &amp; <i>Instrument Serif</i> cinema typography and letterbox framing.
-    </td>
-    <td width="50%" valign="top">
-      <h4>PBR GLASS &amp; DIFFRACTION</h4>
-      Custom-blended clear acrylic lids, smoked polycarbonate trays, procedural back-cover tracklists &amp; barcodes, album-tinted archival spines, and thin-film iridescent CDs illuminated by a 10-softbox PMREM studio rig.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>TACTILE BROWSE MODE</h4>
-      Press <kbd>B</kbd> to step into the studio. Hover to lift cases in the grid, click to isolate, drag to orbit, scroll to zoom, click the hinged lid to open or close, and click the spinning disc to slide it free of the hub.
-    </td>
-    <td width="50%" valign="top">
-      <h4>60FPS CAPTURE &amp; LIVE STUDIO</h4>
-      Record the full show directly to <code>.webm</code> with live HTML typography and synthesized audio composited onto the stream, capture lossless <code>.png</code> stills, edit covers in real time, and export/import portable <code>.json</code> sets.
-    </td>
-  </tr>
-</table>
-
----
-
-### `03` / CHOREOGRAPHY
-
-Every cut pairs a distinct camera kick (`smooth`, `punch`, `whip`), case travel curve (`morph`, `spiral`, `flip`, `implode`, `burst`, `drop`), or full-screen optical transition (`dip`, `flash`, `iris`, `wipe`).
+### `02` / CHOREOGRAPHY
 
 | Act | Scenes | Sequence |
 | :--- | :---: | :--- |
-| **INTRO** | `00` | Archival spine shelf · tilted centerpiece pull-out · peeking iridescent disc · letter-by-letter title sequence |
+| **INTRO** | `00` | Archival spine shelf · tilted centerpiece pull-out · peeking iridescent disc |
 | **GROUP** | `01 – 13` | `The Wall` · `Orbit` · `Helix` · `The Fan` · `Fly-through` · `Cascade` · `Sphere` · `Spotlight` · `Burst` · `Cover Flow` · `Rain` · `Wave` · `Finale` |
-| **SOLO** | `14 – 23` | `Lift-off Reveal` · `Low-Angle Turntable` · `Disc Slide-Out` · `Drop & Bounce` · `360° Tumble` · `Exploded Layers` · `Macro Push-In` · `Laid Flat` · `360° Orbit` · `Dolly-Zoom Hero` |
-| **FINALE** | `24` | `The Podium` — top three albums drop onto lit pedestals while the remaining seven form a suspended arc behind |
+| **SOLO** | `14 – 23` | `Lift-off Reveal` · `Turntable` · `Disc Slide-Out` · `Drop & Bounce` · `360° Tumble` · `Exploded Layers` · `Macro Push-In` · `Laid Flat` · `360° Orbit` · `Dolly-Zoom` |
+| **FINALE** | `24` | `The Podium` |
 
 ---
 
-### `04` / SOUND DESIGN
-
-Zero external audio files. Every transition sweep and mechanical case click is synthesized in real time via the **Web Audio API** (`src/engine/audio.ts`). Press <kbd>S</kbd> to cycle and preview:
-
-```text
-Shuffle · Original · Glass sweep · Rewind · Laser zip · Sub drop
-Reverse cymbal · Card flick · Wind-up · Harp gliss · Doppler pass · Bass sweep
-```
-
----
-
-### `05` / ARCHITECTURE
-
-The 60fps WebGL loop, raycasting, and Web Audio synthesizer live in pure TypeScript modules under `src/engine/`, isolated from React state so frame-by-frame motion never triggers unnecessary re-renders.
-
-```mermaid
-flowchart LR
-  subgraph UI["React UI Layer"]
-    App["App.tsx"]
-    Overlays["Intro · HUD · Browse · LetterboxFX"]
-    Modals["AlbumsModal · SettingsModal"]
-    Hooks["useShowcase · useIdleHud · useKeyboardShortcuts"]
-  end
-
-  subgraph Engine["60fps Three.js & Web Audio Engine"]
-    Controller["ShowcaseEngine"]
-    Scene["sceneSetup (WebGL · PMREM · Watermark)"]
-    Cases["jewelCase (Textures · PBR · Podium)"]
-    Choreo["choreography (24 Scenes · Cameras · FX)"]
-    Audio["audio (12 Web Audio Synths)"]
-    Rec["recorder (WebM · PNG)"]
-  end
-
-  App --> Hooks --> Controller
-  App --> Overlays
-  App --> Modals
-  Controller --> Scene
-  Controller --> Cases
-  Controller --> Choreo
-  Controller --> Audio
-  Controller --> Rec
-```
-
-<details>
-<summary>Directory layout</summary>
-
-```text
-├── docs/
-│   └── hero.gif                 # Animated 3D intro banner
-├── public/
-│   ├── covers/                  # 10 default album cover JPEGs
-│   └── fonts/                   # BrierSans.otf display typeface
-└── src/
-    ├── components/              # Separated React UI overlays & modals
-    ├── data/                    # Default album metadata
-    ├── engine/                  # Three.js scene, PBR jewel cases, choreography, audio, recorder
-    ├── hooks/                   # Engine lifecycle, idle HUD auto-hide, keyboard shortcuts
-    ├── styles/                  # Modular CSS split by feature
-    ├── types/                   # Shared TypeScript interfaces
-    ├── App.tsx
-    └── main.tsx
-```
-
-</details>
-
----
-
-### `06` / CONTROLS
+### `03` / CONTROLS
 
 | Key | Action | Key | Action |
 | :---: | :--- | :---: | :--- |
-| <kbd>Space</kbd> | Play / pause *(Browse: open / close lid)* | <kbd>M</kbd> | Mute / unmute audio |
+| <kbd>Space</kbd> | Play / pause *(Browse: open / close lid)* | <kbd>M</kbd> | Mute / unmute |
 | <kbd>←</kbd> <kbd>→</kbd> | Previous / next scene or album | <kbd>S</kbd> | Cycle transition sound |
 | <kbd>B</kbd> | Toggle Browse mode | <kbd>H</kbd> | Hide / show interface |
-| <kbd>A</kbd> | Return to all-albums grid *(Browse)* | <kbd>L</kbd> | Toggle letterbox bars |
-| <kbd>I</kbd> | Replay archival intro | <kbd>F</kbd> | Toggle fullscreen |
-| <kbd>Esc</kbd> | Exit Browse mode / close Settings | <kbd>?</kbd> | Open / close Settings |
-
----
-
-### `07` / DEVELOPMENT
-
-```bash
-npm install
-npm run dev
-npm run build
-```
+| <kbd>A</kbd> | All-albums grid *(Browse)* | <kbd>L</kbd> | Toggle letterbox bars |
+| <kbd>I</kbd> | Replay intro | <kbd>F</kbd> | Fullscreen |
+| <kbd>Esc</kbd> | Exit Browse / close Settings | <kbd>?</kbd> | Settings & shortcuts |
 
 ---
 
